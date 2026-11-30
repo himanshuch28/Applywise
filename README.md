@@ -1,4 +1,4 @@
-# jobhunt
+# Applywise
 
 A personal job-search assistant built on [Claude Code](https://claude.com/claude-code). Paste a job link and it
 writes a tailored resume and cover letter from your own facts. It also finds the hiring manager, recruiter and warm
