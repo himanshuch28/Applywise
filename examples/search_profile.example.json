@@ -1,0 +1,19 @@
+{
+  "titles_include": ["account executive", "account director", "enterprise account", "sales manager", "sales director",
+    "head of sales", "regional sales", "business development manager", "country manager", "gtm", "go-to-market"],
+  "titles_exclude": ["intern", "sdr", "bdr", "sales development", "solutions engineer", "sales engineer",
+    "customer success", "support", "marketing", "recruit", "engineer", "analyst", "operations", "associate"],
+  "locations": ["india", "bangalore", "bengaluru", "gurugram", "gurgaon", "delhi", "mumbai", "pune", "hyderabad", "apac"],
+  "preferred_locations": ["bangalore", "bengaluru"],
+  "city_groups": [
+    {"name": "Bengaluru", "match": ["bangalore", "bengaluru"]},
+    {"name": "Delhi NCR", "match": ["delhi", "gurgaon", "gurugram", "noida", "ncr"]},
+    {"name": "Mumbai", "match": ["mumbai"]}
+  ],
+  "include_unspecified_remote": true,
+  "country": "India",
+  "country_iso3": "IND",
+  "big_company_queries": ["account executive", "account director", "sales", "business development", "sales manager"],
+  "min_score": 6,
+  "notes": "Based in Bengaluru. Wants senior account executive or first-line sales manager roles at B2B SaaS, cloud and AI companies. Bengaluru or India-remote preferred. US-only roles are not a fit."
+}

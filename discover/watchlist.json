@@ -1,0 +1,641 @@
+[
+ {
+  "name": "Cursor",
+  "ats": "ashby",
+  "slug": "cursor"
+ },
+ {
+  "name": "Brave",
+  "ats": "greenhouse",
+  "slug": "brave"
+ },
+ {
+  "name": "Grafana Labs",
+  "ats": "greenhouse",
+  "slug": "grafanalabs"
+ },
+ {
+  "name": "Datadog",
+  "ats": "greenhouse",
+  "slug": "datadog"
+ },
+ {
+  "name": "MongoDB",
+  "ats": "greenhouse",
+  "slug": "mongodb"
+ },
+ {
+  "name": "Elastic",
+  "ats": "greenhouse",
+  "slug": "elastic"
+ },
+ {
+  "name": "Databricks",
+  "ats": "greenhouse",
+  "slug": "databricks"
+ },
+ {
+  "name": "Cloudflare",
+  "ats": "greenhouse",
+  "slug": "cloudflare"
+ },
+ {
+  "name": "Twilio",
+  "ats": "greenhouse",
+  "slug": "twilio"
+ },
+ {
+  "name": "Vercel",
+  "ats": "greenhouse",
+  "slug": "vercel"
+ },
+ {
+  "name": "Supabase",
+  "ats": "ashby",
+  "slug": "supabase"
+ },
+ {
+  "name": "Anthropic",
+  "ats": "greenhouse",
+  "slug": "anthropic"
+ },
+ {
+  "name": "OpenAI",
+  "ats": "ashby",
+  "slug": "openai"
+ },
+ {
+  "name": "ElevenLabs",
+  "ats": "ashby",
+  "slug": "elevenlabs"
+ },
+ {
+  "name": "Harness",
+  "ats": "greenhouse",
+  "slug": "harnessinc"
+ },
+ {
+  "name": "GitLab",
+  "ats": "greenhouse",
+  "slug": "gitlab"
+ },
+ {
+  "name": "JFrog",
+  "ats": "greenhouse",
+  "slug": "jfrog"
+ },
+ {
+  "name": "Druva",
+  "ats": "greenhouse",
+  "slug": "druva"
+ },
+ {
+  "name": "Whatfix",
+  "ats": "smartrecruiters",
+  "slug": "Whatfix",
+  "country": "in"
+ },
+ {
+  "name": "Kong",
+  "ats": "ashby",
+  "slug": "kong"
+ },
+ {
+  "name": "Redis",
+  "ats": "ashby",
+  "slug": "redis"
+ },
+ {
+  "name": "Couchbase",
+  "ats": "greenhouse",
+  "slug": "couchbaseinc"
+ },
+ {
+  "name": "Neo4j",
+  "ats": "greenhouse",
+  "slug": "neo4j"
+ },
+ {
+  "name": "Pinecone",
+  "ats": "ashby",
+  "slug": "pinecone"
+ },
+ {
+  "name": "Notion",
+  "ats": "ashby",
+  "slug": "notion"
+ },
+ {
+  "name": "Figma",
+  "ats": "greenhouse",
+  "slug": "figma"
+ },
+ {
+  "name": "Canva",
+  "ats": "smartrecruiters",
+  "slug": "Canva",
+  "country": "in"
+ },
+ {
+  "name": "Miro",
+  "ats": "ashby",
+  "slug": "miro"
+ },
+ {
+  "name": "Airtable",
+  "ats": "greenhouse",
+  "slug": "airtable"
+ },
+ {
+  "name": "Intercom",
+  "ats": "greenhouse",
+  "slug": "intercom"
+ },
+ {
+  "name": "Gong",
+  "ats": "smartrecruiters",
+  "slug": "Gong",
+  "country": "in"
+ },
+ {
+  "name": "Sentry",
+  "ats": "ashby",
+  "slug": "sentry"
+ },
+ {
+  "name": "PagerDuty",
+  "ats": "greenhouse",
+  "slug": "pagerduty"
+ },
+ {
+  "name": "New Relic",
+  "ats": "greenhouse",
+  "slug": "newrelic"
+ },
+ {
+  "name": "Sumo Logic",
+  "ats": "greenhouse",
+  "slug": "sumologic"
+ },
+ {
+  "name": "Netskope",
+  "ats": "greenhouse",
+  "slug": "netskope"
+ },
+ {
+  "name": "Wiz",
+  "ats": "greenhouse",
+  "slug": "wizinc"
+ },
+ {
+  "name": "1Password",
+  "ats": "ashby",
+  "slug": "1password"
+ },
+ {
+  "name": "Tines",
+  "ats": "greenhouse",
+  "slug": "tines"
+ },
+ {
+  "name": "Vanta",
+  "ats": "ashby",
+  "slug": "vanta"
+ },
+ {
+  "name": "Drata",
+  "ats": "ashby",
+  "slug": "drata"
+ },
+ {
+  "name": "JumpCloud",
+  "ats": "lever",
+  "slug": "jumpcloud"
+ },
+ {
+  "name": "Cohere",
+  "ats": "ashby",
+  "slug": "cohere"
+ },
+ {
+  "name": "Perplexity",
+  "ats": "ashby",
+  "slug": "perplexity"
+ },
+ {
+  "name": "Replit",
+  "ats": "ashby",
+  "slug": "replit"
+ },
+ {
+  "name": "Atlan",
+  "ats": "ashby",
+  "slug": "atlan"
+ },
+ {
+  "name": "Hevo Data",
+  "ats": "lever",
+  "slug": "hevodata"
+ },
+ {
+  "name": "Mindtickle",
+  "ats": "lever",
+  "slug": "mindtickle"
+ },
+ {
+  "name": "Observe.AI",
+  "ats": "greenhouse",
+  "slug": "observeai"
+ },
+ {
+  "name": "Rubrik",
+  "ats": "greenhouse",
+  "slug": "rubrik"
+ },
+ {
+  "name": "Freshworks",
+  "ats": "smartrecruiters",
+  "slug": "Freshworks",
+  "country": "in"
+ },
+ {
+  "name": "Okta",
+  "ats": "greenhouse",
+  "slug": "okta"
+ },
+ {
+  "name": "Zscaler",
+  "ats": "greenhouse",
+  "slug": "zscaler"
+ },
+ {
+  "name": "Snyk",
+  "ats": "ashby",
+  "slug": "snyk"
+ },
+ {
+  "name": "Docker",
+  "ats": "ashby",
+  "slug": "docker"
+ },
+ {
+  "name": "Temporal",
+  "ats": "ashby",
+  "slug": "temporal"
+ },
+ {
+  "name": "Zapier",
+  "ats": "ashby",
+  "slug": "zapier"
+ },
+ {
+  "name": "Asana",
+  "ats": "greenhouse",
+  "slug": "asana"
+ },
+ {
+  "name": "ClickUp",
+  "ats": "ashby",
+  "slug": "clickup"
+ },
+ {
+  "name": "Scale AI",
+  "ats": "greenhouse",
+  "slug": "scaleai"
+ },
+ {
+  "name": "Writer",
+  "ats": "ashby",
+  "slug": "writer"
+ },
+ {
+  "name": "Sierra",
+  "ats": "ashby",
+  "slug": "sierra"
+ },
+ {
+  "name": "Decagon",
+  "ats": "ashby",
+  "slug": "decagon"
+ },
+ {
+  "name": "Harvey",
+  "ats": "ashby",
+  "slug": "harvey"
+ },
+ {
+  "name": "LangChain",
+  "ats": "ashby",
+  "slug": "langchain"
+ },
+ {
+  "name": "Together AI",
+  "ats": "greenhouse",
+  "slug": "togetherai"
+ },
+ {
+  "name": "Modal",
+  "ats": "ashby",
+  "slug": "modal"
+ },
+ {
+  "name": "Clickhouse",
+  "ats": "ashby",
+  "slug": "clickhouse"
+ },
+ {
+  "name": "Fivetran",
+  "ats": "greenhouse",
+  "slug": "fivetran"
+ },
+ {
+  "name": "Starburst",
+  "ats": "greenhouse",
+  "slug": "starburst"
+ },
+ {
+  "name": "SingleStore",
+  "ats": "greenhouse",
+  "slug": "singlestore"
+ },
+ {
+  "name": "Cockroach Labs",
+  "ats": "greenhouse",
+  "slug": "cockroachlabs"
+ },
+ {
+  "name": "Yugabyte",
+  "ats": "greenhouse",
+  "slug": "yugabyte"
+ },
+ {
+  "name": "Mixpanel",
+  "ats": "greenhouse",
+  "slug": "mixpanel"
+ },
+ {
+  "name": "Amplitude",
+  "ats": "ashby",
+  "slug": "amplitude"
+ },
+ {
+  "name": "Braze",
+  "ats": "greenhouse",
+  "slug": "braze"
+ },
+ {
+  "name": "Contentstack",
+  "ats": "greenhouse",
+  "slug": "contentstack"
+ },
+ {
+  "name": "Cribl",
+  "ats": "greenhouse",
+  "slug": "cribl"
+ },
+ {
+  "name": "Honeycomb",
+  "ats": "greenhouse",
+  "slug": "honeycomb"
+ },
+ {
+  "name": "Orca Security",
+  "ats": "greenhouse",
+  "slug": "orcasecurity"
+ },
+ {
+  "name": "Abnormal Security",
+  "ats": "greenhouse",
+  "slug": "abnormalsecurity"
+ },
+ {
+  "name": "Island",
+  "ats": "greenhouse",
+  "slug": "island"
+ },
+ {
+  "name": "Torq",
+  "ats": "greenhouse",
+  "slug": "torq"
+ },
+ {
+  "name": "Ping Identity",
+  "ats": "greenhouse",
+  "slug": "pingidentity"
+ },
+ {
+  "name": "Saviynt",
+  "ats": "lever",
+  "slug": "saviynt"
+ },
+ {
+  "name": "Zeta",
+  "ats": "lever",
+  "slug": "zeta"
+ },
+ {
+  "name": "Unstructured",
+  "ats": "ashby",
+  "slug": "unstructured"
+ },
+ {
+  "name": "Lovable",
+  "ats": "greenhouse",
+  "slug": "lovable"
+ },
+ {
+  "name": "CodeRabbit",
+  "ats": "ashby",
+  "slug": "coderabbit"
+ },
+ {
+  "name": "Cognition",
+  "ats": "ashby",
+  "slug": "cognition"
+ },
+ {
+  "name": "Factory",
+  "ats": "ashby",
+  "slug": "factory"
+ },
+ {
+  "name": "Linear",
+  "ats": "ashby",
+  "slug": "linear"
+ },
+ {
+  "name": "Gusto",
+  "ats": "greenhouse",
+  "slug": "gusto"
+ },
+ {
+  "name": "Brex",
+  "ats": "greenhouse",
+  "slug": "brex"
+ },
+ {
+  "name": "Mercury",
+  "ats": "greenhouse",
+  "slug": "mercury"
+ },
+ {
+  "name": "Airwallex",
+  "ats": "ashby",
+  "slug": "airwallex"
+ },
+ {
+  "name": "Stripe",
+  "ats": "greenhouse",
+  "slug": "stripe"
+ },
+ {
+  "name": "Plaid",
+  "ats": "ashby",
+  "slug": "plaid"
+ },
+ {
+  "name": "Checkout.com",
+  "ats": "ashby",
+  "slug": "checkout.com"
+ },
+ {
+  "name": "Adyen",
+  "ats": "greenhouse",
+  "slug": "adyen"
+ },
+ {
+  "name": "DevRev",
+  "ats": "greenhouse",
+  "slug": "devrev",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Glean",
+  "ats": "greenhouse",
+  "slug": "gleanwork",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "LaunchDarkly",
+  "ats": "greenhouse",
+  "slug": "launchdarkly",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "CloudSEK",
+  "ats": "greenhouse",
+  "slug": "cloudsek",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Insider One",
+  "ats": "lever",
+  "slug": "insiderone",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Sprinto",
+  "ats": "lever",
+  "slug": "Sprinto",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Kognitos",
+  "ats": "ashby",
+  "slug": "Kognitos",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Deepgram",
+  "ats": "ashby",
+  "slug": "Deepgram",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Google",
+  "ats": "google",
+  "slug": "google"
+ },
+ {
+  "name": "Microsoft",
+  "ats": "microsoft",
+  "slug": "microsoft"
+ },
+ {
+  "name": "Amazon / AWS",
+  "ats": "amazon",
+  "slug": "amazon"
+ },
+ {
+  "name": "Salesforce",
+  "ats": "workday",
+  "slug": "salesforce",
+  "host": "salesforce.wd12.myworkdayjobs.com",
+  "site": "External_Career_Site"
+ },
+ {
+  "name": "Adobe",
+  "ats": "workday",
+  "slug": "adobe",
+  "host": "adobe.wd5.myworkdayjobs.com",
+  "site": "external_experienced"
+ },
+ {
+  "name": "NVIDIA",
+  "ats": "workday",
+  "slug": "nvidia",
+  "host": "nvidia.wd5.myworkdayjobs.com",
+  "site": "NVIDIAExternalCareerSite"
+ },
+ {
+  "name": "Workday",
+  "ats": "workday",
+  "slug": "workday",
+  "host": "workday.wd5.myworkdayjobs.com",
+  "site": "Workday"
+ },
+ {
+  "name": "CrowdStrike",
+  "ats": "workday",
+  "slug": "crowdstrike",
+  "host": "crowdstrike.wd5.myworkdayjobs.com",
+  "site": "crowdstrikecareers"
+ },
+ {
+  "name": "Zoom",
+  "ats": "workday",
+  "slug": "zoom",
+  "host": "zoom.wd5.myworkdayjobs.com",
+  "site": "Zoom"
+ },
+ {
+  "name": "HPE",
+  "ats": "workday",
+  "slug": "hpe",
+  "host": "hpe.wd5.myworkdayjobs.com",
+  "site": "Jobsathpe"
+ },
+ {
+  "name": "ServiceNow",
+  "ats": "smartrecruiters",
+  "slug": "ServiceNow",
+  "country": "in"
+ },
+ {
+  "name": "Snowflake",
+  "ats": "ashby",
+  "slug": "snowflake"
+ },
+ {
+  "name": "Apollo.io",
+  "ats": "greenhouse",
+  "slug": "apolloio",
+  "added": "2026-11-30"
+ },
+ {
+  "name": "Cast AI",
+  "ats": "greenhouse",
+  "slug": "castaigroupinc",
+  "added": "2026-11-30"
+ }
+]

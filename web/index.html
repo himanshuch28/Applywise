@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Apply</title>
+<style>
+:root{
+  --bg:#f6f7f8; --panel:#fff; --ink:#14222e; --muted:#5d6b77; --line:#e3e7ea; --accent:#0c7180; --accent-soft:#e6f2f4;
+  --good:#1f7a4d; --warn:#9a6400; --bad:#b3261e; --chip:#eef1f3;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1418; --panel:#161d22; --ink:#e6ecef; --muted:#93a1ab; --line:#26313a; --accent:#4fb3c1; --accent-soft:#16323a;
+    --good:#5cc38f; --warn:#e0a84a; --bad:#ef7b72; --chip:#1f282f; }
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+header{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:2}
+header h1{font-size:16px;margin:8px 12px 0 0;white-space:nowrap}
+#jobInput{flex:1;min-height:38px;max-height:200px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:3px 8px;font-size:12px}
+main{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 71px)}
+aside{border-right:1px solid var(--line);overflow:auto;background:var(--panel)}
+.runs{padding:10px 12px;border-bottom:1px solid var(--line)}
+.run{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:var(--bg)}
+.run pre{white-space:pre-wrap;max-height:140px;overflow:auto;margin:6px 0 0;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}
+.card{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.card:hover{background:var(--bg)}
+.card.active{background:var(--accent-soft)}
+.card .co{font-weight:600}
+.card .role{color:var(--muted);font-size:13px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pill.score{font-weight:600}
+.pill.hi{color:var(--good)} .pill.mid{color:var(--warn)} .pill.lo{color:var(--bad)}
+section#detail{overflow:auto;padding:20px 24px}
+.empty{color:var(--muted);padding:40px;text-align:center}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dhead h2{margin:0;font-size:20px}
+.dhead .sub{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px}
+.tab{padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted)}
+.tab.on{color:var(--ink);border-color:var(--accent)}
+.md{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;max-width:900px}
+iframe{width:100%;height:calc(100vh - 260px);border:1px solid var(--line);border-radius:10px;background:#fff}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.person .nm{font-weight:600}
+.person .tt{color:var(--muted);font-size:13px}
+.person .why{margin:8px 0;font-size:13px}
+.person textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:13px}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.warnbox{background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px}
+a{color:var(--accent)}
+@media (max-width:800px){
+  main{grid-template-columns:1fr;height:auto} aside{max-height:40vh} header{flex-wrap:wrap;padding:12px 16px}
+  section#detail{padding:16px}
+}
+.mac{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted);margin:10px 0 0 8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--bad)} .dot.on{background:var(--good)}
+#login{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:10}
+#login form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;width:min(340px,92vw);display:grid;gap:12px}
+#login input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.chat{position:sticky;top:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;height:calc(100vh - 120px)}
+.chat h3{margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.chat .hint{font-weight:400;color:var(--muted);font-size:12px}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:8px 10px;border-radius:10px;font-size:13px;white-space:pre-wrap;max-width:92%}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff}
+.msg.assistant{align-self:flex-start;background:var(--chip)}
+.msg.typing{color:var(--muted);font-style:italic;background:transparent;padding:4px 2px}
+.compose{border-top:1px solid var(--line);padding:10px;display:grid;gap:8px}
+.compose textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
+table.form{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+table.form td,table.form th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.form th{font-size:12px;color:var(--muted);font-weight:600}
+table.form input,table.form select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.st{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st.filled{background:var(--chip);color:var(--good)} .st.needs_input{background:#fff4e0;color:var(--warn)} .st.human_only{background:#fde8e6;color:var(--bad)}
+@media (prefers-color-scheme: dark){.st.needs_input{background:#3a2c12}.st.human_only{background:#3a1a18}}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.shot{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+.opts{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;font-size:12px;color:var(--muted);align-items:center}
+.applybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.rolesnav{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.rolesnav:hover{background:var(--bg)} .rolesnav.active{background:var(--accent-soft)}
+.badge{background:var(--accent);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;font-weight:600}
+.rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.rolebar select,.rolebar input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.roles{display:grid;gap:10px;max-width:980px}
+.rolec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rolec.dim{opacity:.55}
+.rolec .t{font-weight:600}
+.rolec .m{color:var(--muted);font-size:13px}
+.rolec .r{font-size:13px;margin-top:6px}
+.rolec .g{font-size:12px;color:var(--muted);margin-top:2px}
+.settings{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;max-width:980px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.settings label{font-size:12px;color:var(--muted);display:grid;gap:4px}
+.settings textarea{min-height:120px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:13px}
+.settings .wide{grid-column:1/-1}
+.new{color:var(--accent);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:1100px){.split{grid-template-columns:1fr}.chat{position:static;height:480px}}
+</style>
+</head>
+<body>
+<div id="login"><form id="loginForm"><b>Job Apply</b><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn primary">Sign in</button><div id="loginErr" style="color:var(--bad);font-size:13px"></div></form></div>
+<header>
+  <h1>Job Apply</h1>
+  <textarea id="jobInput" rows="1" placeholder="Paste a job link, or the full job description"></textarea>
+  <button class="btn primary" id="goBtn">Build application</button>
+  <div class="mac" id="mac"><span class="dot"></span>Mac</div>
+</header>
+<main>
+  <aside>
+    <div class="rolesnav" id="rolesnav" onclick="openRoles()"></div>
+    <div class="runs" id="runs"></div>
+    <div id="list"></div>
+  </aside>
+  <section id="detail"><div class="empty">Paste a job link above. Your Mac builds the resume, cover letter, fit note and people to contact, and they land here.</div></section>
+</main>
+<script>
+const STATUSES=["drafted","filled","applied","outreach_sent","interviewing","rejected","offer"];
+const CAT={hiring_manager:"Hiring manager",recruiter:"Recruiter",warm_path:"Warm path",peer:"Team peer"};
+const KIND={new:"New application",people:"Finding people",apply:"Fill application",fill:"Filling form",submit:"Submitting",chat:"Chat",show:"Showing form",discover:"Finding roles"};
+let apps=[], jobs=[], online=false, lastSeen=null, sel=null, tab="apply", lastKey="";
+let view="app", R={roles:[],meta:{},state:{},search:null}, rolesMeta=null, rf={min:null,show:"open",q:"",city:"all"}, showSettings=false, rolesKey="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(u,opt){const r=await fetch(u,opt); if(r.status===401){showLogin();throw new Error("login")} return r.json()}
+const act=(action,b={})=>api("/api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...b})});
+function showLogin(){$("#login").style.display="flex";$("#pw").focus()}
+$("#loginForm").onsubmit=async e=>{e.preventDefault();const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#pw").value})});
+  if(r.ok){$("#login").style.display="none";$("#pw").value="";load()}else $("#loginErr").textContent=(await r.json()).error||"Sign-in failed"};
+async function load(){
+  let d; try{d=await api("/api/apps")}catch{return}
+  apps=d.apps; jobs=d.jobs; online=d.workerOnline; lastSeen=d.workerLastSeen; rolesMeta=d.rolesMeta;
+  renderRolesNav();
+  if(view==="roles"){const k=JSON.stringify([rolesMeta&&rolesMeta.lastRun,jobs.filter(j=>j.kind==="discover"||j.role).map(j=>[j.status,(j.progress||[]).length]),apps.length]);
+    if(k!==rolesKey){rolesKey=k;await loadRoles()}}
+  $("#mac").innerHTML=`<span class="dot ${online?"on":""}"></span>${online?"Mac online":"Mac offline"}`;
+  $("#mac").title=lastSeen?"Last seen "+new Date(lastSeen).toLocaleString():"Worker has not connected yet";
+  renderRuns();
+  const key=JSON.stringify(apps)+JSON.stringify(jobs.map(j=>[j.folder,j.status,(j.progress||[]).length]));
+  if(key!==lastKey){lastKey=key;renderList();if(sel&&view==="app")renderDetail()}
+}
+function scoreCls(s){return s>=7?"hi":s>=5?"mid":"lo"}
+function renderRuns(){
+  const active=jobs.filter(j=>["queued","running"].includes(j.status)||Date.now()-(j.ended||0)<120000);
+  $("#runs").style.display=active.length?"":"none";
+  $("#runs").innerHTML=active.map(j=>`<div class="run"><div class="row" style="margin:0;justify-content:space-between">
+    <b>${KIND[j.kind]||j.kind}</b><span class="pill">${esc(j.status)}</span></div>
+    <pre>${esc((j.progress||[]).slice(-6).join("\n"))||(j.status==="queued"?(online?"Waiting for your Mac to pick it up...":"Queued. Starts when your Mac is online."):"Starting...")}</pre>
+    ${["queued","running"].includes(j.status)?`<button class="btn small" onclick="stopJob('${j.id}')">${j.status==="queued"?"Cancel":"Stop"}</button>`:""}</div>`).join("");
+}
+function renderList(){
+  if(!apps.length){$("#list").innerHTML='<div class="empty" style="padding:24px">No applications yet.</div>';return}
+  $("#list").innerHTML=apps.map(a=>{const m=a.meta,s=m.fit_score;
+    return `<div class="card ${view==="app"&&sel===a.folder?"active":""}" onclick="pick('${a.folder}')">
+      <div class="co">${esc(m.company)}</div><div class="role">${esc(m.role)}</div>
+      <div class="row">${s?`<span class="pill score ${scoreCls(s)}">Fit ${s}/10</span>`:""}
+      <span class="pill">${esc(m.status||"drafted")}</span><span class="pill">${a.people.length} people</span></div></div>`}).join("");
+}
+function pick(f){sel=f;view="app";renderRolesNav();renderList();renderDetail()}
+function fileUrl(a,f){return `/api/file?folder=${encodeURIComponent(a.folder)}&name=${encodeURIComponent(f)}`}
+function renderDetail(){
+  const a=apps.find(x=>x.folder===sel); if(!a)return; const m=a.meta;
+  const busy=jobs.some(j=>j.folder===a.folder&&["queued","running"].includes(j.status));
+  const tabs=[["apply","Apply"],["people",`People (${a.people.length})`],["resume","Resume"],["cover","Cover letter"],["fit","Fit"],["outreach","Outreach"],["answers","Answers"],["jd","Job"]];
+  let body="";
+  if(tab==="people") body=renderPeople(a);
+  else if(tab==="apply") body=renderApply(a,busy);
+  else if(tab==="resume"||tab==="cover"){const f=tab==="resume"?m.resume_pdf:m.cover_pdf;
+    body=f?`<div style="margin-bottom:8px"><a href="${fileUrl(a,f)}" target="_blank" rel="noopener">Open ${esc(f)}</a></div><iframe src="${fileUrl(a,f)}"></iframe>`:'<div class="empty">Not generated yet.</div>'}
+  else{const k={fit:"fit.md",outreach:"outreach.md",jd:"jd.md",answers:"answers.md"}[tab];body=a.texts[k]?`<div class="md">${esc(a.texts[k])}</div>`:'<div class="empty">Not generated yet.</div>'}
+  const needs=(m.needs_input||[]).length?`<div class="warnbox"><b>Needs your input:</b> ${m.needs_input.map(esc).join("; ")}</div>`:"";
+  const keep=saveInputs();
+  $("#detail").innerHTML=`<div class="split"><div><div class="dhead"><div><h2>${esc(m.company)}</h2><div class="sub">${esc(m.role)}${m.location?" · "+esc(m.location):""}
+    ${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">job post</a>`:""}</div>
+    ${m.fit_reason?`<div class="row"><span class="pill score ${scoreCls(m.fit_score)}">Fit ${m.fit_score}/10</span><span style="font-size:13px">${esc(m.fit_reason)}</span></div>`:""}
+    ${m.top_gap?`<div style="font-size:13px;color:var(--muted);margin-top:4px">Top gap: ${esc(m.top_gap)}</div>`:""}</div>
+    <div class="actions">
+      <select class="btn" onchange="setStatus(this.value)">${STATUSES.map(s=>`<option ${s===(m.status||"drafted")?"selected":""}>${s}</option>`).join("")}</select>
+      <button class="btn" ${busy?"disabled":""} onclick="findPeople()">${busy?"Working...":"Find more people"}</button>
+    </div></div>${needs}
+    <div class="tabs">${tabs.map(([k,l])=>`<div class="tab ${tab===k?"on":""}" onclick="tab='${k}';renderDetail()">${l}</div>`).join("")}</div>${body}</div>${renderChat(a)}</div>`;
+  restoreInputs(keep); const ms=$("#msgs"); if(ms) ms.scrollTop=ms.scrollHeight;
+}
+function saveInputs(){const o={};document.querySelectorAll("[data-keep]").forEach(e=>o[e.dataset.keep]=e.type==="checkbox"?e.checked:e.value);
+  const f=document.activeElement; return {o,focus:f&&f.dataset?f.dataset.keep:null}}
+function restoreInputs({o,focus}){document.querySelectorAll("[data-keep]").forEach(e=>{const k=e.dataset.keep;if(k in o){if(e.type==="checkbox")e.checked=o[k];else e.value=o[k]}});
+  if(focus){const e=document.querySelector(`[data-keep="${CSS.escape(focus)}"]`);if(e)e.focus()}}
+const fkey=f=>f.key||f.label;
+function renderApply(a,busy){
+  const f=a.form, m=a.meta, ans=a.answers||{};
+  const job=jobs.find(j=>j.folder===a.folder&&["fill","submit"].includes(j.kind)&&["queued","running"].includes(j.status));
+  if(!f){return `<div class="md">Nothing filled yet. "Fill form" opens the application in Chrome on your Mac, fills everything it can from your profile, attaches your tailored resume and cover letter, and lists every question here. Nothing is submitted.</div>
+    <div class="applybar"><button class="btn primary" ${busy||job?"disabled":""} onclick="fillForm()">${job?"Filling...":"Fill form"}</button>
+    ${m.apply_url?`<a href="${esc(m.apply_url)}" target="_blank" rel="noopener">Open application page</a>`:""}</div>`}
+  const fields=f.fields||[];
+  const need=fields.filter(x=>x.status==="needs_input"), human=fields.filter(x=>x.status==="human_only");
+  const unanswered=need.filter(x=>!(ans[fkey(x)]||"").trim());
+  const formUrl=f.url||m.apply_url||m.url||"";
+  const showJob=jobs.find(j=>j.folder===a.folder&&j.kind==="show"&&["queued","running"].includes(j.status));
+  const openLink=(t)=>`<button class="btn small primary" ${showJob?"disabled":""} onclick="showForm()">${showJob?"Bringing it up...":(t||"Show filled form on my Mac")}</button>`;
+  const otherBlockers=(f.blockers||[]).filter(b=>!human.some(x=>b.includes(x.label)));
+  const blockers=[...human.map(x=>x.label),...otherBlockers];
+  const canSubmit=!f.submitted&&!job&&!busy&&!blockers.length&&!unanswered.length;
+  const rows=fields.map(x=>{const k=fkey(x);let val;
+    if(x.status==="needs_input"){val=x.options&&x.options.length?`<select data-keep="ans:${esc(k)}" data-ans="${esc(k)}"><option value="">Choose...</option>${x.options.map(o=>`<option ${ans[k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+      :`<input data-keep="ans:${esc(k)}" data-ans="${esc(k)}" value="${esc(ans[k]||"")}" placeholder="Your answer">`}
+    else if(x.status==="human_only"){val=`<div><b>Pick this yourself on the filled form.</b> ${/bot|ai or automated|human being/i.test((x.options||[]).join(" ")+" "+(x.note||""))?"It checks that a person, not a tool, is applying, so the tool is not allowed to answer it.":esc(x.note||"The tool is not allowed to answer this one.")}</div>`
+      +(x.options&&x.options.length?`<div class="opts">Options: ${x.options.map(o=>`<span class="pill">${esc(o)}</span>`).join(" ")}</div>`:"")
+      +`<div style="margin-top:6px">${openLink()}</div>`}
+    else val=esc(x.value||"")+(x.note?`<div style="color:var(--muted);font-size:12px">${esc(x.note)}</div>`:"");
+    return `<tr><td>${esc(x.label)}${x.required?" *":""}</td><td>${val}</td><td><span class="st ${x.status}">${{filled:"Filled",needs_input:"Needs you",human_only:"You answer on the form"}[x.status]||esc(x.status)}</span></td></tr>`}).join("");
+  const shot=a.files.includes(f.submitted?"confirmation.png":"form.png")?`<a href="${fileUrl(a,f.submitted?"confirmation.png":"form.png")}" target="_blank" rel="noopener"><img class="shot" src="${fileUrl(a,f.submitted?"confirmation.png":"form.png")}" alt="Screenshot of the application form"></a>`:"";
+  return `${f.submitted?`<div class="warnbox" style="background:#e3f4ea"><b>Submitted.</b> ${esc(f.updated||"")}</div>`:""}
+    <div style="color:var(--muted);font-size:13px">Last filled ${esc((f.updated||"").replace("T"," ").slice(0,16))} · ${fields.length-need.length-human.length} filled · ${need.length} need you · ${human.length} only you can do</div>
+    ${blockers.length&&!f.submitted?`<div class="warnbox"><b>Last steps, done by you on the filled form:</b>
+      <ol style="margin:6px 0 8px 18px;padding:0">
+        ${need.length?`<li>Answer the "Needs you" questions below, then click <b>Update form with my answers</b>.</li>`:""}
+        <li>Click <b>Show filled form on my Mac</b>. Chrome comes to the front with everything already filled in.</li>
+        <li>On that form, do these yourself:<ul style="margin:4px 0 0 16px;padding:0">${blockers.map(b=>`<li>${esc(b.replace(/[.\s]+$/,""))}</li>`).join("")}</ul></li>
+        <li>Click Submit on the form, then come back and click <b>I submitted it</b>.</li></ol>
+      <div class="applybar" style="margin:4px 0">${openLink()}<button class="btn small" onclick="setStatus('applied')">I submitted it</button>
+        ${showJob&&showJob.progress&&showJob.progress.length?`<span style="font-size:12px;color:var(--muted)">${esc(showJob.progress.slice(-1)[0])}</span>`:""}</div>
+      <div style="font-size:12px;color:var(--muted)">Works when you are at your Mac. If the form tab was closed, it is filled again first (about 3 minutes).</div></div>`:""}
+    <table class="form" style="margin-top:12px"><tr><th>Question</th><th>Answer</th><th></th></tr>${rows}</table>
+    ${f.submitted?"":`<div class="applybar">
+      <button class="btn" ${busy||job?"disabled":""} onclick="fillForm()">${job?(job.kind==="submit"?"Submitting...":"Filling..."):(need.length?"Update form with my answers":"Fill again")}</button>
+      <button class="btn danger" ${canSubmit?"":"disabled"} onclick="submitForm()" title="${canSubmit?"":"Answer every question and clear the blockers first"}">Submit application</button>
+      <label style="font-size:13px"><input type="checkbox" data-keep="remember" id="remember" checked> Save answers for future applications</label>
+      <span style="margin-left:auto">${openLink()}</span></div>`}
+    ${shot}`;
+}
+function collectAnswers(){const a=apps.find(x=>x.folder===sel),o={...(a.answers||{})};document.querySelectorAll("[data-ans]").forEach(e=>{if(e.value.trim())o[e.dataset.ans]=e.value.trim()});return o}
+async function showForm(){const r=await act("show",{folder:sel});if(r.error)return alert(r.error);load()}
+async function fillForm(){const r=await act("fill",{folder:sel,answers:collectAnswers(),remember:$("#remember")?$("#remember").checked:true});if(r.error)return alert(r.error);load()}
+async function submitForm(){const a=apps.find(x=>x.folder===sel);
+  if(!confirm(`Submit your application to ${a.meta.company} for ${a.meta.role}?\n\nYour Mac fills the form again with these answers and clicks Submit. This sends it.`))return;
+  const r=await act("submit",{folder:sel,answers:collectAnswers(),remember:$("#remember")?$("#remember").checked:true,confirm:"submit"});if(r.error)return alert(r.error);load()}
+function renderChat(a){
+  const job=jobs.find(j=>j.folder===a.folder&&j.kind==="chat"&&["queued","running"].includes(j.status));
+  const msgs=(a.chat||[]).map(c=>`<div class="msg ${c.role}">${esc(c.text)}</div>`).join("")||`<div class="msg typing">Ask for changes to this application: "drop the GRC line", "make the cover letter shorter", "find another recruiter", "why is my fit 7?"</div>`;
+  const typing=job?`<div class="msg typing">${job.status==="queued"?(online?"Waiting for your Mac...":"Queued. Runs when your Mac is online."):esc(((job.progress||[]).slice(-1)[0]||"Working...").split("\n")[0].slice(0,120))}</div>`:"";
+  return `<div class="chat"><h3>Chat <span class="hint">changes run on your Mac</span></h3><div class="msgs" id="msgs">${msgs}${typing}</div>
+    <div class="compose"><textarea id="chatIn" data-keep="chat" placeholder="Ask for a change..." onkeydown="if(event.key==='Enter'&&(event.metaKey||event.ctrlKey))sendChat()"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-size:12px;color:var(--muted)">Cmd+Enter to send</span><button class="btn primary" onclick="sendChat()">Send</button></div></div></div>`;
+}
+async function sendChat(){const t=$("#chatIn").value.trim();if(!t)return;const r=await act("chat",{folder:sel,text:t});if(r.error)return alert(r.error);$("#chatIn").value="";load()}
+function renderPeople(a){
+  if(!a.people.length)return '<div class="empty">No people found yet. Try "Find more people".</div>';
+  const order={hiring_manager:0,recruiter:1,warm_path:2,peer:3};
+  return `<div class="people">${a.people.map((p,i)=>({p,i})).sort((x,y)=>(order[x.p.category]??9)-(order[y.p.category]??9)).map(({p,i})=>`
+    <div class="person"><div class="row" style="margin:0;justify-content:space-between"><span class="cat">${esc(CAT[p.category]||p.category)}</span>
+      <span class="pill">${esc(p.confidence||"")} confidence</span></div>
+      <div class="nm" style="margin-top:6px">${p.linkedin_url?`<a href="${esc(p.linkedin_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}</div>
+      <div class="tt">${esc(p.title)}</div>
+      <div class="row">${p.connection&&p.connection!=="unknown"?`<span class="pill">${esc(p.connection)}</span>`:""}
+        ${p.shared?`<span class="pill">${esc(p.shared)}</span>`:""}<span class="pill">${esc((p.channel||"").replace(/_/g," "))}</span>
+        ${p.email?`<span class="pill">${esc(p.email)}</span>`:""}</div>
+      <div class="why">${esc(p.why)}${p.source_url?` <a href="${esc(p.source_url)}" target="_blank" rel="noopener">source</a>`:""}</div>
+      <textarea id="msg${i}">${esc(p.message)}</textarea>
+      <div class="row"><button class="btn small" onclick="copyMsg(${i})">Copy message</button>
+        ${p.contacted?`<span class="pill hi">Contacted ${esc(p.contacted)}</span><button class="btn small" onclick="markContacted(${i},null)">Undo</button>`
+          :`<button class="btn small" onclick="markContacted(${i},new Date().toISOString().slice(0,10))">Mark contacted</button>`}</div>
+    </div>`).join("")}</div>`;
+}
+// ---------- Roles for you (daily finder) ----------
+const ago=d=>{if(!d)return"";const n=Math.floor((Date.now()-new Date(d))/864e5);return n<=0?"today":n===1?"1 day ago":n+" days ago"};
+function renderRolesNav(){const m=rolesMeta||{};const n=m.newToday||0;
+  $("#rolesnav").className="rolesnav"+(view==="roles"?" active":"");
+  $("#rolesnav").innerHTML=`<div><b>Roles for you</b><div style="font-size:12px;color:var(--muted)">${m.lastRun?"Checked "+ago(m.lastRun)+" · "+(m.boards||0)+" companies":"Not run yet"}</div></div>${n?`<span class="badge">${n} new</span>`:""}`}
+async function loadRoles(){try{R=await api("/api/roles")}catch{return} if(rf.min==null)rf.min=(R.search&&R.search.min_score)||6; if(view==="roles"&&!showSettings)renderRoles()}
+async function openRoles(){view="roles";sel=null;renderRolesNav();renderList();rolesKey="";await loadRoles();renderRoles()}
+function appFor(r){const u=x=>(x||"").split("?")[0].replace(/\/$/,""),n=x=>(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  return apps.find(a=>[a.meta.url,a.meta.apply_url].some(x=>x&&u(x)===u(r.url))||(n(a.meta.company)===n(r.company)&&n(a.meta.role)===n(r.title)))}
+// City buttons come from the search profile's "city_groups" ([{name, match: [words]}]); the first group is the
+// preferred one (tagged and sorted first). Without it, "preferred_locations" makes one "Preferred" group.
+const rx=w=>new RegExp((w||[]).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")||"$^","i");
+function cityGroups(){const sp=R.search||{};const g=(sp.city_groups&&sp.city_groups.length)?sp.city_groups
+    :(sp.preferred_locations&&sp.preferred_locations.length?[{name:"Preferred",match:sp.preferred_locations}]:[]);
+  return [...g.map((x,i)=>["g"+i,x.name,rx(x.match)]),["rem","Remote",/remote|anywhere/i]]}
+let CITIES=[];
+const cityOf=r=>(CITIES.length?CITIES:(CITIES=cityGroups())).filter(([,,re])=>re.test(r.location||"")).map(([k])=>k);
+function renderRoles(){CITIES=cityGroups();
+  const disc=jobs.find(j=>j.kind==="discover"&&["queued","running"].includes(j.status));
+  const m=R.meta||{}, st=m.stats||{}, S=R.state||{}, today=m.lastDate;
+  const q=rf.q.toLowerCase();
+  let list=R.roles.filter(r=>{const s=(S[r.id]||{}).state;
+    if(rf.show==="open"&&(s==="dismissed"||r.closed))return false;
+    if(rf.show==="saved"&&s!=="saved")return false;
+    if(rf.show==="dismissed"&&s!=="dismissed")return false;
+    if(rf.show!=="dismissed"&&(r.score||0)<rf.min)return false;
+    if(rf.city==="other"&&cityOf(r).length)return false;
+    if(!["all","other"].includes(rf.city)&&!cityOf(r).includes(rf.city))return false;
+    return !q||(r.company+" "+r.title+" "+r.location).toLowerCase().includes(q)});
+  list.sort((a,b)=>(b.score||0)-(a.score||0)||(cityOf(b).includes("g0")-cityOf(a).includes("g0")));
+  const base=R.roles.filter(r=>{const s=(S[r.id]||{}).state;return s!=="dismissed"&&!r.closed&&(r.score||0)>=rf.min});
+  const cnt=k=>k==="all"?base.length:k==="other"?base.filter(r=>!cityOf(r).length).length:base.filter(r=>cityOf(r).includes(k)).length;
+  const cards=list.map(r=>{const s=S[r.id]||{}, a=appFor(r), bj=s.job&&jobs.find(j=>j.id===s.job);
+    const building=bj&&["queued","running"].includes(bj.status);
+    let main;
+    if(a) main=`<button class="btn small primary" onclick="pick('${a.folder}')">Open application</button>`;
+    else if(building) main=`<button class="btn small primary" disabled>Building application...</button>`;
+    else main=`<button class="btn small primary" onclick="buildRole('${esc(r.id)}')">Build application</button>`;
+    return `<div class="rolec ${s.state==="dismissed"||r.closed?"dim":""}">
+      <div class="row" style="margin:0;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
+        <div><div class="t">${r.found===today?'<span class="new">New</span> ':""}${esc(r.title)}</div>
+        <div class="m">${cityOf(r).includes("g0")?`<span class="pill hi" style="margin-right:4px">${esc(CITIES[0][1])}</span>`:""}${esc(r.company)} · ${esc(r.location||"Location not listed")}${r.posted?" · posted "+ago(r.posted):""}${r.level?" · "+esc(r.level):""}${r.source==="web search"?" · found by web search":""}${r.closed?" · <b>closed</b>":""}</div></div>
+        <span class="pill score ${scoreCls(r.score)}">Fit ${r.score}/10</span></div>
+      <div class="r">${esc(r.reason)}</div>${r.gap&&r.gap!=="none"?`<div class="g">Gap: ${esc(r.gap)}</div>`:""}
+      ${s.state==="dismissed"&&s.reason?`<div class="g">You passed: ${esc(s.reason)}</div>`:""}
+      <div class="row">${main}<a class="btn small" href="${esc(r.url)}" target="_blank" rel="noopener">Open job post</a>
+        ${s.state==="saved"?`<button class="btn small" onclick="roleState('${esc(r.id)}',null)">Saved ✓</button>`:`<button class="btn small" onclick="roleState('${esc(r.id)}','saved')">Save</button>`}
+        ${s.state==="dismissed"?`<button class="btn small" onclick="roleState('${esc(r.id)}',null)">Undo pass</button>`:`<button class="btn small" onclick="passRole('${esc(r.id)}')">Not for me</button>`}
+        ${building&&bj.progress&&bj.progress.length?`<span style="font-size:12px;color:var(--muted)">${esc(bj.progress.slice(-1)[0].split("\n")[0].slice(0,90))}</span>`:""}</div></div>`}).join("");
+  const sp=R.search||{};
+  const lines=v=>esc((v||[]).join("\n"));
+  const settings=showSettings?`<div class="settings">
+    <label>Job titles to include (one per line)<textarea id="sp_inc">${lines(sp.titles_include)}</textarea></label>
+    <label>Words that rule a title out<textarea id="sp_exc">${lines(sp.titles_exclude)}</textarea></label>
+    <label>Locations (city, country or region)<textarea id="sp_loc">${lines(sp.locations)}</textarea></label>
+    <label>Preferred cities (shown first, scored higher)<textarea id="sp_pref">${lines(sp.preferred_locations)}</textarea></label>
+    <label class="wide">What you want, in your words (the scorer reads this)<textarea id="sp_notes" style="min-height:70px">${esc(sp.notes||"")}</textarea></label>
+    <label class="wide">Add companies to watch: paste careers page links (Greenhouse, Lever, Ashby, SmartRecruiters) or company names, one per line<textarea id="sp_add" style="min-height:60px" placeholder="https://jobs.ashbyhq.com/example&#10;Postman"></textarea></label>
+    <label><span><input type="checkbox" id="sp_remote" ${sp.include_unspecified_remote!==false?"checked":""}> Include "Remote" roles with no country listed</span></label>
+    <label>Lowest fit score to show by default<input id="sp_min" type="number" min="1" max="10" value="${sp.min_score||6}" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"></label>
+    <div class="wide row"><button class="btn primary" onclick="saveSearch()">Save</button><button class="btn" onclick="showSettings=false;renderRoles()">Close</button>
+      <span style="font-size:12px;color:var(--muted)">Scoring uses your master profile${m.profileUpdated?" (last edited "+new Date(m.profileUpdated).toLocaleDateString()+")":""}. Changes apply from the next search.</span></div></div>`:"";
+  $("#detail").innerHTML=`<div class="dhead"><div><h2>Roles for you</h2>
+      <div class="sub">Runs every morning on your Mac. Reads the job boards of ${m.boards||0} companies, keeps roles that match your titles and locations, and scores each against your profile. It also searches the web for roles elsewhere and adds those companies to the watch list.</div>
+      ${m.lastRun?`<div style="font-size:13px;color:var(--muted);margin-top:4px">Last run ${new Date(m.lastRun).toLocaleString()} · ${st.jobs||0} open jobs read · ${st.title_location_hits||0} matched titles and locations · ${st.new_roles||0} new scored${(st.companies_added||[]).length?" · added "+esc(st.companies_added.join(", ")):""}</div>`:""}</div>
+    <div class="actions"><button class="btn primary" ${disc?"disabled":""} onclick="findRoles()">${disc?(disc.status==="queued"?(online?"Starting...":"Waiting for your Mac"):"Searching..."):"Find roles now"}</button>
+      <button class="btn" onclick="showSettings=!showSettings;renderRoles()">Search settings</button></div></div>
+    ${disc&&disc.progress&&disc.progress.length?`<div class="run" style="margin-top:12px;max-width:980px"><pre>${esc(disc.progress.slice(-5).join("\n"))}</pre></div>`:""}
+    ${settings}
+    <div class="rolebar">${[["all","All cities"],...CITIES.map(([k,l])=>[k,l]),["other","Other"]].map(([k,l])=>`<button class="btn small ${rf.city===k?"primary":""}" onclick="rf.city='${k}';renderRoles()">${l} (${cnt(k)})</button>`).join("")}</div>
+    <div class="rolebar"><select onchange="rf.show=this.value;renderRoles()">${[["open","Open roles"],["saved","Saved"],["dismissed","Passed"],["all","All"]].map(([k,l])=>`<option value="${k}" ${rf.show===k?"selected":""}>${l}</option>`).join("")}</select>
+      <select onchange="rf.min=+this.value;renderRoles()">${[1,5,6,7,8].map(n=>`<option value="${n}" ${rf.min===n?"selected":""}>Fit ${n}+</option>`).join("")}</select>
+      <input placeholder="Filter by company, title, city" value="${esc(rf.q)}" oninput="rf.q=this.value;clearTimeout(window._rq);window._rq=setTimeout(()=>{renderRoles();const e=document.querySelector('.rolebar input');e.focus();e.setSelectionRange(e.value.length,e.value.length)},250)">
+      <span style="font-size:13px;color:var(--muted)">${list.length} of ${R.roles.length}</span></div>
+    <div class="roles">${cards||`<div class="empty">${R.roles.length?"Nothing at this filter. Try a lower fit score.":(m.lastRun?"No matching roles yet.":"No search has run yet. Click Find roles now, or wait for tomorrow morning.")}</div>`}</div>`;
+}
+async function findRoles(){const r=await act("discover");if(r.error)return alert(r.error);await load();renderRoles()}
+async function buildRole(id){const r=await act("role",{id,state:"build"});if(r.error)return alert(r.error);await load();await loadRoles()}
+async function roleState(id,state){await act("role",{id,state});await loadRoles()}
+async function passRole(id){const reason=prompt("Not for me. Why? (optional, the next search learns from it)","");if(reason===null)return;await act("role",{id,state:"dismissed",reason});await loadRoles()}
+async function saveSearch(){const v=id=>$(id).value;const r=await act("search",{search:{titles_include:v("#sp_inc"),titles_exclude:v("#sp_exc"),locations:v("#sp_loc"),preferred_locations:v("#sp_pref"),notes:v("#sp_notes"),add_companies:v("#sp_add"),include_unspecified_remote:$("#sp_remote").checked,min_score:+v("#sp_min")}});
+  if(r.error)return alert(r.error);showSettings=false;rf.min=r.min_score;await loadRoles()}
+
+async function go(){const v=$("#jobInput").value.trim();if(!v)return;const r=await act("run",{input:v});if(r.error)return alert(r.error);$("#jobInput").value="";load()}
+async function findPeople(){await act("people",{folder:sel});load()}
+async function setStatus(s){await act("status",{folder:sel,status:s});load()}
+async function markContacted(i,d){await act("person",{folder:sel,index:i,contacted:d});load()}
+async function stopJob(id){await act("stop",{id});load()}
+function copyMsg(i){navigator.clipboard.writeText($("#msg"+i).value)}
+$("#goBtn").onclick=go;
+$("#jobInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
+load(); setInterval(()=>{if(!document.hidden)load()},5000);
+</script>
+</body>
+</html>

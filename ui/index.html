@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Apply</title>
+<style>
+:root{
+  --bg:#f6f7f8; --panel:#fff; --ink:#14222e; --muted:#5d6b77; --line:#e3e7ea; --accent:#0c7180; --accent-soft:#e6f2f4;
+  --good:#1f7a4d; --warn:#9a6400; --bad:#b3261e; --chip:#eef1f3;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1418; --panel:#161d22; --ink:#e6ecef; --muted:#93a1ab; --line:#26313a; --accent:#4fb3c1; --accent-soft:#16323a;
+    --good:#5cc38f; --warn:#e0a84a; --bad:#ef7b72; --chip:#1f282f; }
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+header{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:2}
+header h1{font-size:16px;margin:8px 12px 0 0;white-space:nowrap}
+#jobInput{flex:1;min-height:38px;max-height:200px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:3px 8px;font-size:12px}
+main{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 71px)}
+aside{border-right:1px solid var(--line);overflow:auto;background:var(--panel)}
+.runs{padding:10px 12px;border-bottom:1px solid var(--line)}
+.run{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:var(--bg)}
+.run pre{white-space:pre-wrap;max-height:140px;overflow:auto;margin:6px 0 0;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}
+.card{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.card:hover{background:var(--bg)}
+.card.active{background:var(--accent-soft)}
+.card .co{font-weight:600}
+.card .role{color:var(--muted);font-size:13px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pill.score{font-weight:600}
+.pill.hi{color:var(--good)} .pill.mid{color:var(--warn)} .pill.lo{color:var(--bad)}
+section#detail{overflow:auto;padding:20px 24px}
+.empty{color:var(--muted);padding:40px;text-align:center}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dhead h2{margin:0;font-size:20px}
+.dhead .sub{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px}
+.tab{padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted)}
+.tab.on{color:var(--ink);border-color:var(--accent)}
+.md{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;max-width:900px}
+iframe{width:100%;height:calc(100vh - 260px);border:1px solid var(--line);border-radius:10px;background:#fff}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.person .nm{font-weight:600}
+.person .tt{color:var(--muted);font-size:13px}
+.person .why{margin:8px 0;font-size:13px}
+.person textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:13px}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.warnbox{background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px}
+a{color:var(--accent)}
+@media (max-width:800px){
+  main{grid-template-columns:1fr;height:auto} aside{max-height:40vh} header{flex-wrap:wrap;padding:12px 16px}
+  section#detail{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Job Apply</h1>
+  <textarea id="jobInput" rows="1" placeholder="Paste a job link, or the full job description"></textarea>
+  <button class="btn primary" id="goBtn">Build application</button>
+</header>
+<main>
+  <aside>
+    <div class="runs" id="runs"></div>
+    <div id="list"></div>
+  </aside>
+  <section id="detail"><div class="empty">Paste a job link above. Resume, cover letter, fit note and people to contact land here.</div></section>
+</main>
+<script>
+const STATUSES=["drafted","filled","applied","outreach_sent","interviewing","rejected","offer"];
+const CAT={hiring_manager:"Hiring manager",recruiter:"Recruiter",warm_path:"Warm path",peer:"Team peer"};
+let apps=[], runs=[], sel=null, tab="people";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json());
+
+async function load(){
+  [apps,runs]=await Promise.all([fetch("/api/apps").then(r=>r.json()),fetch("/api/runs").then(r=>r.json())]);
+  renderRuns();
+  const key=JSON.stringify(apps)+JSON.stringify(runs.map(r=>[r.folder,r.status]));
+  if(key!==lastKey){lastKey=key; renderList(); if(sel) renderDetail();}
+}
+let lastKey="";
+function scoreCls(s){return s>=7?"hi":s>=5?"mid":"lo"}
+function renderRuns(){
+  const active=runs.filter(r=>r.status==="running"||Date.now()/1000-(r.ended||0)<120);
+  $("#runs").style.display=active.length?"":"none";
+  $("#runs").innerHTML=active.map(r=>`<div class="run"><div class="row" style="margin:0;justify-content:space-between">
+    <b>${r.kind==="new"?"New application":"Finding people"}</b><span class="pill">${esc(r.status)}</span></div>
+    <pre>${esc(r.progress.slice(-6).join("\n"))||"Starting Claude..."}</pre>
+    ${r.progress.some(x=>/authenticate|not logged in|login/i.test(x))?'<div class="warnbox">Claude CLI is logged out. Run <b>claude auth login</b> in Terminal once, then try again.</div>':""}
+    ${r.status==="running"?`<button class="btn small" onclick="stopRun('${r.id}')">Stop</button>`:""}</div>`).join("");
+}
+function renderList(){
+  if(!apps.length){$("#list").innerHTML='<div class="empty" style="padding:24px">No applications yet.</div>';return}
+  $("#list").innerHTML=apps.map(a=>{const m=a.meta;const s=m.fit_score;
+    return `<div class="card ${sel===a.folder?"active":""}" onclick="pick('${a.folder}')">
+      <div class="co">${esc(m.company)}</div><div class="role">${esc(m.role)}</div>
+      <div class="row">${s?`<span class="pill score ${scoreCls(s)}">Fit ${s}/10</span>`:""}
+      <span class="pill">${esc(m.status||"drafted")}</span><span class="pill">${a.people.length} people</span></div></div>`}).join("");
+}
+function pick(f){sel=f;renderList();renderDetail()}
+function renderDetail(){
+  const a=apps.find(x=>x.folder===sel); if(!a)return; const m=a.meta;
+  const busy=runs.some(r=>r.folder===a.folder&&r.status==="running");
+  const tabs=[["people",`People (${a.people.length})`],["resume","Resume"],["cover","Cover letter"],["fit","Fit"],["outreach","Outreach"],["jd","Job"]];
+  let body="";
+  if(tab==="people") body=renderPeople(a);
+  else if(tab==="resume"||tab==="cover"){ const f=tab==="resume"?m.resume_pdf:m.cover_pdf; const u=f?`/files/${a.folder}/${encodeURIComponent(f)}`:"";
+    body=f?`<div style="margin-bottom:8px"><a href="${u}" target="_blank" rel="noopener">Open ${esc(f)}</a></div><iframe src="${u}"></iframe>`:'<div class="empty">Not generated yet.</div>'; }
+  else { const k={fit:"fit.md",outreach:"outreach.md",jd:"jd.md"}[tab]; body=a.texts[k]?`<div class="md">${esc(a.texts[k])}</div>`:'<div class="empty">Not generated yet.</div>'; }
+  const needs=(m.needs_input||[]).length?`<div class="warnbox"><b>Needs your input:</b> ${m.needs_input.map(esc).join("; ")}</div>`:"";
+  $("#detail").innerHTML=`<div class="dhead"><div><h2>${esc(m.company)}</h2><div class="sub">${esc(m.role)}${m.location?" · "+esc(m.location):""}
+    ${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">job post</a>`:""}</div>
+    ${m.fit_reason?`<div class="row"><span class="pill score ${scoreCls(m.fit_score)}">Fit ${m.fit_score}/10</span><span style="font-size:13px">${esc(m.fit_reason)}</span></div>`:""}
+    ${m.top_gap?`<div style="font-size:13px;color:var(--muted);margin-top:4px">Top gap: ${esc(m.top_gap)}</div>`:""}</div>
+    <div class="actions">
+      <select class="btn" onchange="setStatus(this.value)">${STATUSES.map(s=>`<option ${s===(m.status||"drafted")?"selected":""}>${s}</option>`).join("")}</select>
+      <button class="btn" ${busy?"disabled":""} onclick="findPeople()">${busy?"Working...":"Find more people"}</button>
+      <button class="btn" onclick="reveal()">Open folder</button>
+      <button class="btn primary" onclick="applyNow()">Fill application in Chrome</button>
+    </div></div>${needs}
+    <div class="tabs">${tabs.map(([k,l])=>`<div class="tab ${tab===k?"on":""}" onclick="tab='${k}';renderDetail()">${l}</div>`).join("")}</div>${body}`;
+}
+function renderPeople(a){
+  if(!a.people.length) return '<div class="empty">No people found yet. Try "Find more people".</div>';
+  const order={hiring_manager:0,recruiter:1,warm_path:2,peer:3};
+  return `<div class="people">${a.people.map((p,i)=>({p,i})).sort((x,y)=>(order[x.p.category]??9)-(order[y.p.category]??9)).map(({p,i})=>`
+    <div class="person"><div class="row" style="margin:0;justify-content:space-between"><span class="cat">${esc(CAT[p.category]||p.category)}</span>
+      <span class="pill">${esc(p.confidence||"")} confidence</span></div>
+      <div class="nm" style="margin-top:6px">${p.linkedin_url?`<a href="${esc(p.linkedin_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}</div>
+      <div class="tt">${esc(p.title)}</div>
+      <div class="row">${p.connection&&p.connection!=="unknown"?`<span class="pill">${esc(p.connection)}</span>`:""}
+        ${p.shared?`<span class="pill">${esc(p.shared)}</span>`:""}<span class="pill">${esc((p.channel||"").replace(/_/g," "))}</span>
+        ${p.email?`<span class="pill">${esc(p.email)}</span>`:""}</div>
+      <div class="why">${esc(p.why)}${p.source_url?` <a href="${esc(p.source_url)}" target="_blank" rel="noopener">source</a>`:""}</div>
+      <textarea id="msg${i}">${esc(p.message)}</textarea>
+      <div class="row"><button class="btn small" onclick="copyMsg(${i})">Copy message</button>
+        ${p.contacted?`<span class="pill hi">Contacted ${esc(p.contacted)}</span><button class="btn small" onclick="markContacted(${i},null)">Undo</button>`
+          :`<button class="btn small" onclick="markContacted(${i},new Date().toISOString().slice(0,10))">Mark contacted</button>`}</div>
+    </div>`).join("")}</div>`;
+}
+async function go(){const v=$("#jobInput").value.trim(); if(!v)return; const r=await post("/api/run",{input:v}); if(r.error)return alert(r.error); $("#jobInput").value=""; load()}
+async function findPeople(){await post("/api/people",{folder:sel}); load()}
+async function applyNow(){await post("/api/apply",{folder:sel}); alert("Opened Terminal. Claude will fill the form in Chrome and stop before submit for your OK.")}
+async function reveal(){await post("/api/reveal",{folder:sel})}
+async function setStatus(s){await post("/api/status",{folder:sel,status:s}); load()}
+async function markContacted(i,d){await post("/api/person",{folder:sel,index:i,contacted:d}); load()}
+async function stopRun(id){await post("/api/stop",{id}); load()}
+function copyMsg(i){navigator.clipboard.writeText($("#msg"+i).value)}
+$("#goBtn").onclick=go;
+$("#jobInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
+load(); setInterval(load,3000);
+</script>
+</body>
+</html>
