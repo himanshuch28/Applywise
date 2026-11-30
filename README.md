@@ -52,7 +52,7 @@ It never submits an application or sends a message without your click.
 
 1. **Clone and run setup**
    ```bash
-   git clone https://github.com/himanshuch28/jobhunt.git && cd jobhunt && ./setup.sh
+   git clone https://github.com/himanshuch28/Applywise.git && cd Applywise && ./setup.sh
    ```
    This creates `config.json` and `profile/` from the examples, and installs the skill. Nothing personal is ever
    committed: `.gitignore` excludes `config.json`, `profile/`, `applications/` and tokens.
