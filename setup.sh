@@ -3,7 +3,7 @@
 set -e
 HOME_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$HOME_DIR"
-echo "Setting up Applywise in $HOME_DIR"
+echo "Setting up NextRoundHQ in $HOME_DIR"
 
 # 1. Tools
 for cmd in python3 claude pdftotext; do
@@ -27,19 +27,19 @@ echo "Installed the apply-job skill to $SKILL"
 # 4. Optional: start the worker at login (needs .worker.env, see README)
 if [ -f .worker.env ] && [[ "$1" == "--autostart" ]]; then
   chmod +x scripts/start_worker.sh
-  PLIST="$HOME/Library/LaunchAgents/com.applywise.worker.plist"
+  PLIST="$HOME/Library/LaunchAgents/com.nextroundhq.worker.plist"
   cat > "$PLIST" <<PL
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>Label</key><string>com.applywise.worker</string>
+  <key>Label</key><string>com.nextroundhq.worker</string>
   <key>ProgramArguments</key><array>
     <string>/usr/bin/open</string><string>-g</string><string>-a</string><string>Terminal</string>
     <string>$HOME_DIR/scripts/start_worker.sh</string></array>
   <key>RunAtLoad</key><true/>
 </dict></plist>
 PL
-  launchctl bootout gui/$(id -u)/com.applywise.worker 2>/dev/null || true
+  launchctl bootout gui/$(id -u)/com.nextroundhq.worker 2>/dev/null || true
   launchctl bootstrap gui/$(id -u) "$PLIST"
   echo "The worker now starts at login in a Terminal window (macOS blocks background services from reading"
   echo "~/Desktop and ~/Documents, so it runs through Terminal). Keep that window open."

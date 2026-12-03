@@ -1,4 +1,4 @@
-# Applywise
+# NextRoundHQ
 
 A personal job-search assistant built on [Claude Code](https://claude.com/claude-code). Paste a job link and it
 writes a tailored resume and cover letter from your own facts. It also finds the hiring manager, recruiter and warm
@@ -52,7 +52,7 @@ It never submits an application or sends a message without your click.
 
 1. **Clone and run setup**
    ```bash
-   git clone https://github.com/himanshuch28/Applywise.git && cd Applywise && ./setup.sh
+   git clone https://github.com/himanshuch28/NextRoundHQ.git && cd NextRoundHQ && ./setup.sh
    ```
    This creates `config.json` and `profile/` from the examples, and installs the skill. Nothing personal is ever
    committed: `.gitignore` excludes `config.json`, `profile/`, `applications/` and tokens.
